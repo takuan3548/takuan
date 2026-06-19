@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☆★☆ 漆黒の堕天使・秘密の電子掲示板 Ver2.01 ☆★☆</title>
+    <style>
+        /* 全体の基本設定（スマホ画面に最適化） */
+        body {
+            background-color: #000000;
+            color: #00FF00;
+            font-family: 'MS Pゴシック', 'Hiragino Kaku Gothic ProN', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 10px;
+        }
+        input, textarea, button {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #111111;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            padding: 8px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #333333;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .container {
+            max-width: 500px; /* 横幅をスマホで見やすいサイズに固定 */
+            margin: 0 auto;
+        }
+        .post-box {
+            border: 1px solid #FF00FF;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #050505;
+        }
+        /* 一番上のクリックできる書き込みだけを怪しく光らせる */
+        .latest-clickable {
+            border: 2px dashed #FFFF00 !important;
+            background-color: #111100 !important;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .latest-clickable:hover {
+            background-color: #222200 !important;
+        }
+        /* ガラケー時代定番の既読リンクカラー */
+        a { color: #00FFFF; }
+        a:visited { color: #FF00FF; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <center>
+        <!-- タイトルを「† 裏草加南 BBS †」に変更しました -->
+        <h1><font color="#FF00FF" size="6"><b>† 裏草加南 BBS †</b></font></h1>
+        
+        <!-- 流れる文字 -->
+        <marquee bgcolor="#111111" scrollamount="3">
+            <font color="#FFFF00" size="2"><b>【重要】荒らし、厨房、クレクレ厨は即アク禁にします。半年ROMれ！ ギザ悲しす（つД`）</b></font>
+        </marquee>
+
+        <!-- アクセスカウンター風の文字表示 -->
+        <p style="font-size: 12px; color: #FFFFFF;">
+            キリ番（44444）を踏んだ人は必ずカキコすること！踏み逃げ厳禁！！<br>
+            あなたは <b>[ 0 4 4 4 3 9 ]</b> 人目の迷い人です。
+        </p>
+
+        <hr size="4" color="#FF00FF">
+
+        <!-- 書き込みフォーム -->
+        <div style="text-align: left; background-color: #111111; padding: 10px; border: 1px solid #00FF00;">
+            <label><font size="2" color="#FFFFFF">ハンドルネーム：</font></label>
+            <input type="text" id="nameInput" value="名無しさん"><br><br>
+            <label><font size="2" color="#FFFFFF">メッセージ（カキコ）：</font></label>
+            <textarea id="msgInput" rows="3">ここに文字を入力…</textarea>
+            <button type="button" onclick="addPost()">◆ 掲示板に書き込む ◆</button>
+        </div>
+
+        <hr size="4" color="#FF00FF">
+    </center>
+
+    <h2><font color="#FFFF00" size="4">■ 過去ログ一覧（新着順） ■</font></h2>
+    
+    <!-- 文化祭当日の書き込みはここにリアルタイムで入ります -->
+    <div id="newPostArea"></div>
+
+    <!-- ─── 【重要】タップすると nazo2.html にジャンプする書き込み ─── -->
+    <a href="壱の試練.html" style="text-decoration: none; color: inherit;">
+        <div class="post-box latest-clickable">
+            <font color="#FFFF00"><b>[43] 謎の密告者</b></font> ：2005/11/04(金) 00:15 <br>
+            <font color="#FF0000"><b>【警告】この書き込みをクリックした者は、消される。</b></font><br>
+            信じるか信じないかは、お前次第だ。儀式を終わらせたければ、ここを押して次の部屋へ進め……。
+        </div>
+    </a>
+    <!-- ──────────────────────────────────────── -->
+
+
+    <!-- ─── ここから2005年の偽ログ ─── -->
+    
+    <div class="post-box">
+        <font color="#00FFFF"><b>[42] 漆黒の翼</b></font> ：2005/11/03(木) 23:45 <br>
+        今日、学校の裏山で妙な光を見た奴いないか？<br>
+        ついに「機関」が動き出したのかもしれん…。<br>
+        俺の右腕が朝からずっと疼いてやがる。奴らが近くにいる証拠だ。
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[41] にゅうどうかじか会長</b></font> ：2005/10/24(月) 18:12 <br>
+        BBSってきもちいよねｗｗｗ<br>
+        俺の前では、"うさぎ"（^ω^）
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[39] 魔法のメロディ♪</b></font> ：2005/08/30(火) 15:20 <br>
+        初カキコです☆ミ<br>
+        最近Vodafoneから新型のガラケーに変えたんだけど、着うた超キレイで感動！<br>
+        誰かおすすめの着メロサイト教えてください！相互リンクも募集中ですっ。
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[38] 通りすがりのハッカー</b></font> ：2005/08/12(金) 02:05 <br>
+        裏技見つけたぞ。某ゲームのタイトル画面で上上下下左右左右BAって押すと…<br>
+        ってこれ常識かｗ 漏れ（おれ）の勘違いだったらスマソｗｗｗ
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[37] ✝流浪の剣士✝</b></font> ：2005/07/07(木) 00:15 <br>
+        七夕だな。オマエラ、願い事は書いたか？<br>
+        俺の願いは…この世界から争いがなくなること、かな（苦笑）<br>
+        なんてね。忘れてくれ。
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[36] 名無しさん</b></font> ：2005/06/18(土) 13:40 <br>
+        昨日電車の中でキモオタが美女を助ける現場を目撃したんだが。<br>
+        これって2chで噂の「電車男」じゃねーの？マジでリアルタイムで実況されててワロタ。
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[34] 管理人 ★</b></font> ：2005/05/25(金) 19:51 <br>
+       「今年でうちの高校も29周年！」ってポスター貼ってあったんだけど<br>
+        てことはここっていつできたん？引き算すらできなくてしぬｗｗｗｗｗ
+    </div>
+
+     
+    <div class="post-box">
+        <font color="#00FFFF"><b>[35] ＼(^o^)／</b></font> ：2005/05/20(金) 19:55 <br>
+        あいうえお（テスト書き込み）<br>
+        てすてす。おーい、誰かいるー？
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[33] 電脳迷宮</b></font> ：2005/02/14(月) 16:30 <br>
+        バレンタイン？何それ、美味しいの？（藁）<br>
+        俺には2次元の嫁がいるから現実のチョコレートなんて必要ないぜ！！
+    </div>
+
+    <div class="post-box">
+        <font color="#00FFFF"><b>[32] 12歳のカリスマ</b></font> ：2005/01/05(水) 10:15 <br>
+        あけおめことよろ！<br>
+        冬休みの宿題が終わらなくてマジでヤバイ。誰か数学の答え教えて（切実）
+    </div>
+
+    <!-- ─── 過去ログここまで ─── -->
+
+
+    <!-- フッターエリア -->
+    <center>
+        <hr size="4" color="#FF00FF">
+        <p><font color="#FFCC00" size="2">🚧 2005/11/05更新：ただいま10万HIT記念の隠し部屋を工事中… 🚧</font></p>
+        <p style="font-size: 11px; color: #888888;">
+            【所属同盟】 個人サイトを応援する会 / IE6推奨委員会 / 前略プロフィールリンク
+        </p>
+    </center>
+</div>
+
+<!-- 当日の書き込みを動かすJavaScript -->
+<script>
+    let currentPostId = 43;
+
+    function addPost() {
+        const name = document.getElementById('nameInput').value || '名無しさん';
+        const msg = document.getElementById('msgInput').value;
+        
+        if(!msg || msg === 'ここに文字を入力…') {
+            alert('メッセージが空です！カキコしてください。');
+            return;
+        }
+
+        currentPostId++;
+        
+        const now = new Date();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const date = String(now.getDate()).padStart(2, '0');
+        const hour = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        const dayOfWeek = ['日', '月', '火', '水', '木', '金', '土'][now.getDay()];
+        const timeStr = `2005/${month}/${date}(${dayOfWeek}) ${hour}:${min}`;
+
+        const newPost = `
+            <div class="post-box">
+                <font color="#00FF00"><b>[${currentPostId}] ${name}</b></font> ：${timeStr} <br>
+                ${msg.replace(/\n/g, '<br>')}
+            </div>
+        `;
+
+        const area = document.getElementById('newPostArea');
+        area.insertAdjacentHTML('afterbegin', newPost);
+
+        document.getElementById('msgInput').value = '';
+    }
+</script>
+
+</body>
+</html>
