@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>† 核心暗号領域：電脳覚醒ノード †</title>
+    <style>
+        body { 
+            background-color: #000000; 
+            color: #00ff00; 
+            font-family: 'Courier New', 'MS Gothic', monospace;
+            padding: 30px 20px; 
+            line-height: 1.8;
+        }
+        .container { max-width: 500px; margin: 0 auto; text-align: left; }
+        .status-box {
+            border: 1px solid #00ff00; padding: 15px; background: #000500;
+            margin-bottom: 25px; font-size: 13px; color: #00ff00;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .story-p { margin: 0 0 15px 0; font-size: 14px; }
+        .quiz-box {
+            border: 2px solid #00ff00; padding: 20px; background: #050505; margin-top: 25px;
+        }
+        .quiz-title { color: #ffff00; font-weight: bold; font-size: 16px; margin-bottom: 10px; letter-spacing: 1px; }
+        input[type="text"] { 
+            background: #000000; border: 1px solid #00ff00; color: #00ff00; 
+            padding: 10px; width: 85%; text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px;
+            box-shadow: 0 0 5px #00ff00;
+        }
+        .btn-container { text-align: center; margin-top: 15px; }
+        button { 
+            background: #00ff00; color: #000000; border: none; padding: 10px 25px; 
+            font-weight: bold; font-size: 15px; cursor: pointer; width: 90%; margin-bottom: 10px;
+            letter-spacing: 2px;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        .hint-btn { background: #111111; color: #00ff00; border: 1px solid #00ff00; font-size: 12px; padding: 5px 15px; width: auto; box-shadow: none; }
+        .hint-text { color: #ffff00; font-size: 13px; margin-top: 10px; border-left: 2px solid #00ff00; padding-left: 8px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3 style="color: #00ff00; text-align: center; margin-top: 0; letter-spacing: 3px;">† SYSTEM OVERLOAD: FINAL STAGE †</h3>
+    
+    <div class="status-box">
+        <div>[STATUS] 精神データ：サルベージ完了</div>
+        <div>[PROJECT] 機械化シーケンス：99%で停滞中</div>
+        <div>[ALERT] 電脳世界への全ポート開放まで残り1ステップ</div>
+    </div>
+
+    <div class="story-p">
+        スピーカーから響く管理人の声は、電子のノイズと重低音が混ざり合い、凄まじい威厳を放ち始めていた。
+    </div>
+    <div class="story-p" style="color: #ffff00;">
+        「クク、私の『ログイン』パスワードを破るとはな……。だが私は消えやしない。<br><br>
+        私の肉体はとっくに朽ち果てた。だが、意識はこの裏サイトのコードと融合し、この時を待っていたんだ。私は新時代の『電脳生命体』として、永遠の自由を手に入れる。<br><br>
+        美術室を出てすぐの<b>【屋上へと続く階段の踊り場】</b>に、私のシステムを100%にアップデートするための【最終覚醒コード】を隠してある。それを解き、ここに打ち込んでくれ。私を、本物の『機械』にしてくれ……！」
+    </div>
+
+    <!-- 🧩 回答欄 -->
+    <div class="quiz-box">
+        <div class="quiz-title">⚙️ 最終システム覚醒コードを入力せよ</div>
+        <p style="margin: 0; font-size: 14px; color: #ffffff;">
+            階段の踊り場に遺された【最後のプログラム】を解読し、管理人のシステムを完全体にするための言葉を<b>ひらがな</b>で入力してください。
+        </p>
+        
+        <div id="hintArea" class="hint-text">
+            [SYS_HINT]: 階段の踊り場にある「ノイズデータ（落書きポスター）」をチェックしろ。X（き）とY（あ）の間に、システムを起動する重要なキーが隠されているはずだ。
+        </div>
+        
+        <div class="btn-container">
+            <input type="text" id="ans3" placeholder="コードをひらがなで入力">
+            <br>
+            <button onclick="awakenSystem()">機械化プログラムを実行する</button>
+            <br>
+            <button class="hint-btn" onclick="showHint()">最終ヒントを要請</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showHint() {
+        document.getElementById('hintArea').style.display = 'block';
+    }
+
+    function awakenSystem() {
+        const reply = document.getElementById('ans3').value.trim();
+        
+        // 3問目の正解を「かくせい」に設定
+        if (reply === "かくせい") {
+            alert("『SYSTEM UPDATE 100% COMPLETE』\n\n「ははは！素晴らしい！ついに私のプログラムが完成した！肉体の枷から解き放たれ、私はデジタル世界の神になる。未来の文化祭に生きるお前たち、私の最初の『理解者』に感謝を。さあ、ネットワークの深淵でまた会おう……！」\n\n管理人の意識は完全な『機械』として覚醒し、無限のインターネットへと旅立ちました。\n\n† GAME CLEAR !! †\n電脳化した管理人のメインサーバーへ接続します。");
+            
+            // 🌐 【ここに用意した公式LINEのURLを入れてください】
+            // 例: https://lin.ee/xxxxxxx のようなURL
+            window.location.href = "https://lin.ee/YOUR_LINE_ID_HERE"; 
+            
+        } else {
+            alert("『ERROR: UPDATE FAILED』\nコードが違います。システム起動コードをもう一度確認してください。");
+        }
+    }
+</script>
+</body>
+</html>

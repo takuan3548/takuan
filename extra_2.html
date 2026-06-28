@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>† 不完全消去領域：美術室の深淵 †</title>
+    <style>
+        /* 💻 平成レトロ・アングラ裏サイト風デザイン */
+        body { 
+            background-color: #000000; 
+            color: #00ff00; 
+            font-family: 'Courier New', 'MS Gothic', monospace;
+            padding: 30px 20px; 
+            line-height: 1.8;
+        }
+        .container { max-width: 500px; margin: 0 auto; text-align: left; }
+        
+        .status-box {
+            border: 1px dashed #ff00ff;
+            padding: 15px;
+            background: #050505;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #ff00ff;
+        }
+
+        .story-p {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+        }
+        
+        /* 🔢 入力エリア */
+        .quiz-box {
+            border: 1px solid #00ff00;
+            padding: 20px;
+            background: #111111;
+            margin-top: 25px;
+        }
+        .quiz-title {
+            color: #ffff00; 
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        input[type="text"] { 
+            background: #000000; 
+            border: 1px solid #00ff00; 
+            color: #00ff00; 
+            padding: 10px; 
+            width: 85%; 
+            text-align: center; 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* 🔘 ボタン関係のスタイル */
+        .btn-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+        button { 
+            background: #00ff00; 
+            color: #000000; 
+            border: none; 
+            padding: 10px 25px; 
+            font-weight: bold; 
+            font-size: 15px; 
+            cursor: pointer;
+            width: 90%;
+            margin-bottom: 10px;
+        }
+        button:active {
+            background: #00aa00;
+        }
+        .hint-btn {
+            background: #333333;
+            color: #ff00ff;
+            border: 1px solid #ff00ff;
+            font-size: 12px;
+            padding: 5px 15px;
+            width: auto;
+        }
+
+        /* 💡 ヒントメッセージエリア */
+        .hint-text {
+            color: #ff00ff;
+            font-size: 13px;
+            margin-top: 10px;
+            border-left: 2px solid #ff00ff;
+            padding-left: 8px;
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3 style="color: #ff00ff; text-align: center; margin-top: 0; letter-spacing: 2px;">† REAL SYNC: EXTRA STAGE-2 †</h3>
+    
+    <!-- 📊 ステータス表示 -->
+    <div class="status-box">
+        <div>[STATUS] 美術室ノードと同期完了</div>
+        <div>[LOG ID] ART_ROOM_20051103</div>
+        <div>[MEMORY] データ復元率：45%</div>
+    </div>
+
+    <!-- 📖 ストーリー -->
+    <div class="story-p">
+        美術室に到着すると、画面のノイズがさらに晴れ、2005年の管理人の強い想いがテキストとなって溢れ出してきた。
+    </div>
+    <div class="story-p" style="color: #ffff00;">
+        「……無事に美術室にたどり着いたようだな。私の記憶がさらに形を成していく。2005年の文化祭の夜、私は生徒たちの『あおはる（青春）』のデータを守るために、一人でサーバー室にこもり、自分の意識を犠牲にしてデータを繋ぎ止めたんだ」
+    </div>
+    <div class="story-p">
+        「この美術室の入り口に、私が当時遺した【紙の暗号】が貼られているはずだ。そのなぞなぞを解き、導き出した答えをここに打ち込んでくれ。私を現世に戻すためのコアデータまで、あと少しだ！」
+    </div>
+
+    <!-- 🧩 回答欄（問題文はなし、現場の紙を読ませる） -->
+    <div class="quiz-box">
+        <div class="quiz-title" style="color: #ff0000;">⚠️ 美術室の入り口の暗号を見ろ</div>
+        <p style="margin: 0; font-size: 14px; color: #ffffff;">
+            美術室の入り口（または周辺）に掲示されている<b>「第二の門のなぞなぞ」</b>の答えを、ひらがなで入力してください。
+        </p>
+        
+        <!-- 💡 ヒント表示エリア -->
+                
+        <div class="btn-container">
+            <input type="text" id="ans2" placeholder="現場の答えをひらがなで入力">
+            <br>
+            <button onclick="nextStage()">暗号を送信して最終エリアへ</button>
+            <br>
+                   </div>
+    </div>
+</div>
+
+<script>
+    function showHint() {
+        document.getElementById('hintArea').style.display = 'block';
+    }
+
+    function nextStage() {
+        const reply = document.getElementById('ans2').value.trim();
+        
+        // 答えは「ぱれっと」
+        if (reply === "ぱれっと"||reply === "パレット") {
+            alert("『ACCESS GRANTED』\n第二のロックが解除されました！最終暗号領域へ移行します。");
+            window.location.href = "extra_3.html"; // パンフレット連動の3問目へ
+        } else {
+            alert("『ACCESS DENIED』\nコードが違います。入り口の紙をよく読むか、ヒントを見てください。");
+        }
+    }
+</script>
+
+</body>
+</html>

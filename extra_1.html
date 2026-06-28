@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>† 不完全消去領域：管理人の記憶 †</title>
+    <style>
+        /* 💻 平成レトロ・アングラ裏サイト風デザイン */
+        body { 
+            background-color: #000000; 
+            color: #00ff00; 
+            font-family: 'Courier New', 'MS Gothic', monospace;
+            padding: 30px 20px; 
+            line-height: 1.8;
+            margin: 0;
+        }
+        .container { max-width: 500px; margin: 0 auto; text-align: left; }
+        
+        .status-box {
+            border: 1px dashed #00ff00;
+            padding: 15px;
+            background: #050505;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .story-p {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+        }
+        
+        /* 🔢 入力エリア */
+        .quiz-box {
+            border: 1px solid #00ff00;
+            padding: 20px;
+            background: #111111;
+            margin-top: 25px;
+        }
+        .quiz-title {
+            color: #ffff00; 
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        input[type="text"] { 
+            background: #000000; 
+            border: 1px solid #00ff00; 
+            color: #00ff00; 
+            padding: 10px; 
+            width: 85%; 
+            text-align: center; 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* 🔘 ボタン関係 */
+        .btn-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+        button { 
+            background: #00ff00; 
+            color: #000000; 
+            border: none; 
+            padding: 10px 25px; 
+            font-weight: bold; 
+            font-size: 15px; 
+            cursor: pointer;
+            width: 90%;
+            margin-bottom: 10px;
+        }
+        button:active {
+            background: #00aa00;
+        }
+        .hint-btn {
+            background: #333333;
+            color: #ff00ff;
+            border: 1px solid #ff00ff;
+            font-size: 12px;
+            padding: 5px 15px;
+            width: auto;
+        }
+        
+        .hint-text {
+            color: #ff00ff;
+            font-size: 13px;
+            margin-top: 10px;
+            border-left: 2px solid #ff00ff;
+            padding-left: 8px;
+            display: none; 
+        }
+
+        /* 🚨 警告画面（最初は隠しておく） */
+        #alertScreen {
+            display: none;
+            border: 2px solid #ff0000;
+            background: #110000;
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: 0 0 15px #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ─── 📝 通常の1問目エリア（ここから） ─── -->
+    <div id="quizScreen">
+        <h3 style="color: #ff0000; text-align: center; margin-top: 0; letter-spacing: 2px;">† SYSTEM LOG: EXTRA STAGE-1 †</h3>
+        
+        <div class="status-box">
+            <div>[STATUS] 復元システム作動中...</div>
+            <div>[LOG ID] RESET_LOG_20051103</div>
+            <div>[MEMORY] データ復元率：15%</div>
+        </div>
+
+        <div class="story-p">
+            体育館の端末が放った純白の光によって、呪われた裏サイトは消滅したはずだった。
+        </div>
+        <div class="story-p">
+            しかし、消去されたはずのデータのゴミ箱から、ノイズ混じりの不気味な黄緑色の文字が浮かび上がる。
+        </div>
+        <div class="story-p" style="color: #ffff00;">
+            「……私はまだ、完全に消えたわけではない。データの隙間に、私の本当の記憶の断片が引っかかっている。頼む、残された暗号を解き、私を奥へと進めてくれ……」
+        </div>
+
+        <div class="quiz-box">
+            <div class="quiz-title">【第一の門：美術室の白い罠】</div>
+            <p style="margin: 0; font-size: 14px;">
+                生まれたときは「真っ白な服」を着て、静かに枠に縛られている。<br>
+                外見は四角く、みんながカラフルなドレスを重ねていくほど、どんどん価値が上がっていくものってな〜んだ？<br>
+                </span>
+            </p>
+            
+            <div id="hintArea" class="hint-text">
+                [SYS_HINT]: カラフルな「ドレス」とは、重ねて塗っていく【絵の具】のことのようだ……。
+            </div>
+            
+            <div class="btn-container">
+                <input type="text" id="ans1" placeholder="こたえを入力">
+                <br>
+                <button onclick="nextStage()">ゲートを解除して進む</button>
+                <br>
+                <button class="hint-btn" onclick="showHint()">ヒントを見る</button>
+            </div>
+        </div>
+    </div>
+    <!-- ─── 通常の1問目エリア（ここまで） ─── -->
+
+
+    <!-- ─── 🚨 読み飛ばし防止！画面内リアル誘導エリア（ここから） ─── -->
+    <div id="alertScreen">
+        <h3 style="color: #ff0000; text-align: center; margin-top: 0; font-weight: bold; letter-spacing: 3px;">
+            🚨 GPS LOCK/SECURITY WARNING 🚨
+        </h3>
+        
+        <div style="color: #ff3333; font-weight: bold; font-size: 15px; margin-bottom: 15px; text-align: center; border-bottom: 1px solid #ff0000; padding-bottom: 10px;">
+            【警告】これ以上の復元には「パスワード」が必要です
+        </div>
+
+        <p class="story-p" style="color: #ffffff;">
+            第1のロックが解除されました。しかし、これより先の深層データは、現実の世界と強く同期しています。
+        </p>
+        
+        <p class="story-p" style="color: #ff3333; font-weight: bold; background: #330000; padding: 10px; border-left: 4px solid #ff0000;">
+            🚶‍♂️ プレイヤー諸君、スマホの画面を開いたまま、今すぐ現実の【美術室】へ移動してください。
+        </p>
+        
+        <p class="story-p" style="color: #ffffff; font-size: 13px;">
+            ※美術室に到着することで第2の暗号を解く手がかりがあります。
+        </p>
+
+        <div class="btn-container" style="margin-top: 25px;">
+            <!-- 美術室に着いた人だけが押すボタン -->
+            <button style="background: #ff0000; color: #ffffff; box-shadow: 0 0 10px #ff0000;" onclick="goToStage2()">
+                美術室に到着した（第2ステージへ）
+            </button>
+        </div>
+    </div>
+    <!-- ─── 画面内リアル誘導エリア（ここまで） ─── -->
+</div>
+
+<script>
+    function showHint() {
+        document.getElementById('hintArea').style.display = 'block';
+    }
+
+    function nextStage() {
+        const reply = document.getElementById('ans1').value.trim();
+        
+        if (reply === "きゃんばす" || reply === "キャンバス"|| reply === "かんばす"|| reply === "カンバス") {
+            // 正解したら、問題画面を隠して、即座に「リアル誘導画面」を中に表示する！
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('alertScreen').style.display = 'block';
+            window.scrollTo(0, 0); // 画面の一番上へスクロール
+        } else {
+            alert("『ACCESS DENIED』\nコードが違います。もう一度考えてください。");
+        }
+    }
+
+    // 美術室についてボタンを押したら、次のページ（extra_2.html）へ飛ぶ
+    function goToStage2() {
+        window.location.href = "extra_2.html";
+    }
+</script>
+
+</body>
+</html>
